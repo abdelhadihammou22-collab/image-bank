@@ -26,13 +26,9 @@ L'application repose sur une architecture MVC (Modèle-Vue-Contrôleur) couplée
 - ImageBank : Bean @ApplicationScoped stockant les catégories et fournissant les méthodes de tirage aléatoire.
 - GalleryService : Service métier (@ApplicationScoped) servant d'interface entre les commandes et ImageBank.
 
-### Vues (src/main/webapp/WEB-INF/views/)
+### Vues 
 Les vues JSP sont placées dans WEB-INF afin d'empêcher tout accès direct et de garantir le passage par le contrôleur :
 - gallery.jsp : Affiche la grille d'images sélectionnées.
 - custom.jsp : Affiche le formulaire de sélection de la catégorie et du nombre d'images.
 - error.jsp : Affiche un message explicite en cas d'erreur utilisateur ou serveur.
 
-## Compilation et déploiement
-
-- Compiler et générer le WAR avec Maven : `mvn clean package` (génère `target/image-bank.war`).
-- Déployer l'archive `image-bank.war` sur un serveur d'applications compatible Jakarta EE 10 (GlassFish, Payara, WildFly ou Apache Tomcat 10.1+)[cite: 127].
