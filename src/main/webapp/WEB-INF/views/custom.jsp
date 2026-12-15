@@ -1,4 +1,3 @@
-
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.util.List" %>
 <%@ page import="fr.urn.mastersime.model.ImageCategory" %>
@@ -8,65 +7,70 @@
 <head>
     <meta charset="UTF-8">
     <title>Galerie personnalisée</title>
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/resources/css/style.css">
 </head>
 
 <body>
 
-    <h1>Galerie personnalisée</h1>
+    <div class="container">
 
-    <p>Choisissez une catégorie et le nombre d'images à afficher.</p>
+        <h1>Galerie personnalisée</h1>
 
-    <form method="post"
-          action="${pageContext.request.contextPath}/?page=select">
+        <p>Choisissez une catégorie et le nombre d'images à afficher.</p>
 
-        <label for="category">Catégorie :</label>
+        <!-- Formulaire pour choisir les images -->
+        <form action="<%= request.getContextPath() %>/gallery/custom"
+              method="post">
 
-        <select name="category" id="category" required>
+            <label for="category">Catégorie :</label>
 
-            <%
-                List<ImageCategory> categories =
-                    (List<ImageCategory>) request.getAttribute("categories");
+            <select name="category" id="category" required>
 
-                if (categories != null) {
-                    for (ImageCategory category : categories) {
-            %>
+                <%
+                    // Récupération des catégories envoyées par le contrôleur
+                    List<ImageCategory> categories =
+                        (List<ImageCategory>) request.getAttribute("categories");
 
-                <option value="<%= category.getName() %>">
-                    <%= category.getName() %>
-                    (<%= category.getImages().size() %> images)
-                </option>
+                    // Affichage de chaque catégorie dans la liste
+                    if (categories != null) {
+                        for (ImageCategory category : categories) {
+                %>
 
-            <%
+                    <option value="<%= category.getName() %>">
+                        <%= category.getName() %>
+                        (<%= category.getImages().size() %> images)
+                    </option>
+
+                <%
+                        }
                     }
-                }
-            %>
+                %>
 
-        </select>
+            </select>
 
-        <br><br>
+            <label for="count">Nombre d'images :</label>
 
-        <label for="count">Nombre d'images :</label>
+            <input
+                type="number"
+                id="count"
+                name="count"
+                min="1"
+                value="5"
+                required
+            >
 
-        <input
-            type="number"
-            id="count"
-            name="count"
-            min="1"
-            value="5"
-            required
-        >
+            <button type="submit">Afficher la galerie</button>
 
-        <br><br>
+        </form>
 
-        <button type="submit">Afficher la galerie</button>
+        <div class="actions">
+            <a href="<%= request.getContextPath() %>/">
+                Retour à l'accueil
+            </a>
+        </div>
 
-    </form>
-
-    <br>
-
-    <a href="${pageContext.request.contextPath}/">
-        Retour à l'accueil
-    </a>
+    </div>
 
 </body>
 </html>

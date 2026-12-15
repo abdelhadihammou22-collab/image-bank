@@ -1,4 +1,4 @@
-<% @page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.util.List" %>
 <%@ page import="fr.urn.mastersime.model.Image" %>
 
@@ -8,51 +8,32 @@
     <meta charset="UTF-8">
     <title>Banque d'images</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-            background: #f5f5f5;
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 20px;
-        }
-
-        .image-card {
-            background: white;
-            padding: 10px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px #ccc;
-        }
-
-        .image-card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
-
-        .image-card p {
-            text-align: center;
-        }
-    </style>
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/resources/css/style.css">
 </head>
 
 <body>
 
-    <h1>${title}</h1>
+    <div class="container">
 
-    <%
-        List<Image> images =
-            (List<Image>) request.getAttribute("images");
-    %>
+        <!-- Le titre est envoyé par le contrôleur -->
+        <h1>${title}</h1>
 
-    <div class="gallery">
+        <%
+            // Récupération de la liste des images envoyée par le contrôleur
+            List<Image> images =
+                (List<Image>) request.getAttribute("images");
+        %>
 
-        <% if (images != null) {
-            for (Image image : images) { %>
+        <div class="gallery">
+
+            <%
+                // Vérification que la liste des images n'est pas vide
+                if (images != null) {
+
+                    // Parcours de toutes les images
+                    for (Image image : images) {
+            %>
 
                 <div class="image-card">
 
@@ -65,28 +46,30 @@
 
                 </div>
 
-        <%  }
-           } %>
+            <%
+                    }
+                }
+            %>
+
+        </div>
+
+        <div class="actions">
+
+            <a href="<%= request.getContextPath() %>/gallery/random">
+                Nouvelle galerie aléatoire
+            </a>
+
+            <a href="<%= request.getContextPath() %>/gallery/custom">
+                Galerie personnalisée
+            </a>
+
+            <a href="<%= request.getContextPath() %>/">
+                Accueil
+            </a>
+
+        </div>
 
     </div>
-
-    <br>
-
-    <a href="<%= request.getContextPath() %>/gallery/random">
-        Nouvelle galerie aléatoire
-    </a>
-
-    <br><br>
-
-    <a href="<%= request.getContextPath() %>/gallery/custom">
-        Galerie personnalisée
-    </a>
-
-    <br><br>
-
-    <a href="<%= request.getContextPath() %>/">
-        Accueil
-    </a>
 
 </body>
 </html>

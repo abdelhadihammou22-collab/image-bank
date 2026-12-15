@@ -13,6 +13,7 @@ public class CustomGalleryCommand extends Command {
     @Override
     public String process(HttpServletRequest request) {
 
+        // En GET, prépare les catégories à afficher dans le formulaire.
         if ("GET".equalsIgnoreCase(request.getMethod())) {
 
             request.setAttribute(
@@ -23,6 +24,7 @@ public class CustomGalleryCommand extends Command {
             return "/WEB-INF/views/custom.jsp";
         }
 
+        // Le formulaire doit être envoyé avec la méthode POST.
         if (!"POST".equalsIgnoreCase(request.getMethod())) {
             throw new IllegalArgumentException(
                     "Méthode de requête non autorisée."
@@ -32,6 +34,7 @@ public class CustomGalleryCommand extends Command {
         String category = request.getParameter("category");
         String countValue = request.getParameter("count");
 
+        // Vérifie que les champs du formulaire ont été renseignés.
         if (category == null || category.isBlank()) {
             throw new IllegalArgumentException(
                     "Veuillez choisir une catégorie."
@@ -44,6 +47,7 @@ public class CustomGalleryCommand extends Command {
             );
         }
 
+        // Convertit le nombre reçu en texte en entier.
         int count;
 
         try {
@@ -54,6 +58,7 @@ public class CustomGalleryCommand extends Command {
             );
         }
 
+        // Récupère les images demandées et transmet les données à la page JSP.
         request.setAttribute(
                 "images",
                 galleryService.getRandomImages(category, count)
